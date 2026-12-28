@@ -6,13 +6,13 @@
 
 ## Como passar um contato ao corretor sem fazer o cliente repetir a conversa?
 
-A equipe comercial da Inplanta Imóveis recebe contatos de campanhas e formulários. O corretor precisa saber de onde veio cada contato, o que o comprador procura e quando ele pediu atendimento humano.
+Desenhei o INPLANTA AI SDR para ajudar a equipe da Inplanta Imóveis a retomar, pelo WhatsApp, conversas iniciadas em campanhas e formulários. Meu objetivo era que o corretor recebesse as preferências que o comprador já havia informado.
 
 ### Minha contribuição
 
-Desenhei a integração entre Meta Lead Ads, Tally, Google Sheets e Airtable. Estruturei a proposta de qualificação via WhatsApp Cloud API com Activepieces e defini os pontos de transferência para a equipe comercial. Este estudo documenta o desenho da solução. A operação completa em produção não está demonstrada aqui.
+Mapeei a entrada de contatos pelo Meta Lead Ads e pelo Tally e desenhei a integração com Google Sheets, Activepieces e Airtable. Para o atendimento, propus usar a WhatsApp Cloud API. Aqui apresento a arquitetura e as regras de conversa que defini. A demonstração usa dados fictícios e não envia mensagens reais.
 
-### Como a solução funciona
+### Como planejei a passagem para o corretor
 
 ```mermaid
 flowchart TD
@@ -26,11 +26,11 @@ flowchart TD
  I --> E
 ```
 
-A proposta registra a origem e reúne preferências como bairro e número de quartos. O agente pode perguntar o que falta, oferecer opções quando a resposta for ambígua ou transferir a conversa. O pedido de falar com uma pessoa tem prioridade sobre a coleta de informações.
+Na proposta, registro a origem do contato e aproveito as informações disponíveis antes de escolher a próxima pergunta. Se o comprador já informou que procura dois quartos, por exemplo, pergunto pelo bairro. Se pedir um corretor, dou prioridade à transferência.
 
 ### Como eu validaria
 
-Eu testaria uma resposta incompleta, uma mensagem ambígua e um pedido explícito de atendimento. No último caso, o corretor deve receber o histórico disponível e a automação deve interromper as perguntas. O exemplo não envia mensagens reais.
+Eu testaria três situações. Com uma resposta incompleta, verificaria se o agente pergunta apenas o que falta. Com uma resposta ambígua, conferiria se oferece opções. Quando o comprador pede atendimento humano, verificaria se as perguntas automáticas param e se o corretor recebe o contexto disponível.
 
 [Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#inplanta) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
 
@@ -38,6 +38,6 @@ Eu testaria uma resposta incompleta, uma mensagem ambígua e um pedido explícit
 
 **Real estate lead qualification · Solution design**
 
-I mapped how campaign and form leads could reach a sales team through Activepieces, Airtable and WhatsApp. The proposed assistant collects preferences and hands off to a person on request. The demo contains no customer data or production integrations.
+I designed a lead qualification flow for Inplanta Imóveis. I mapped how form responses could reach a real estate agent through Activepieces, Airtable and WhatsApp. My proposed handoff lets buyers speak to a person before completing the questionnaire. I use simulated conversations in this demo.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
