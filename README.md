@@ -1,28 +1,30 @@
 # INPLANTA AI SDR
 
-**Arquitetura proposta · Automação comercial imobiliária**
+**Automação comercial imobiliária · Captação ativa e assistente em desenvolvimento**
 
 [Cleiton Saturnino dos Santos](https://github.com/CleitonSaturninoDosSantos) · [Simulação interativa](https://cleitonsaturninodossantos.github.io/#inplanta) · [English](#english)
 
 ## Como faço o contato chegar ao corretor com as informações certas?
 
-Na operação da Inplanta Imóveis em Belo Horizonte, trabalhei com duas entradas de interessados em imóveis. Uma pessoa podia preencher o formulário de um anúncio no Meta Ads ou enviar as informações pelo Tally. Meu desafio era fazer os dois caminhos chegarem ao CRM de uma forma que a equipe comercial pudesse usar.
+Na operação da Inplanta Imóveis em Belo Horizonte, **todos os leads desse fluxo vêm de campanhas no Meta Ads**. Configurei dois caminhos para que os contatos chegassem à mesma base no Airtable. O caminho depende de onde o interessado preenche o formulário.
 
 Dividi o projeto em duas partes. **A captação e a central de leads estão publicadas no Activepieces. O atendimento pelo WhatsApp está em desenvolvimento.**
 
 ### O que configurei para a captação
 
-- **Meta Ads e Google Sheets.** Usei a chegada de uma nova linha na planilha como gatilho. Organizei a leitura dos campos e defini uma etapa para separar registros de teste ou incompletos antes do encaminhamento.
-- **Tally e webhook.** Configurei um fluxo para receber os dados do formulário diretamente por webhook. Preparei os campos para que a central pudesse trabalhar com o mesmo formato usado na entrada do Meta.
+- **Formulário nativo do Meta Ads → Google Sheets.** Quando o interessado preenche o formulário no próprio anúncio, os dados chegam à planilha. Usei a chegada de uma nova linha na planilha como gatilho. Organizei a leitura dos campos e defini uma etapa para separar registros de teste ou incompletos antes do encaminhamento.
+- **Anúncio no Meta Ads → formulário do Tally.** Nesse caminho, o anúncio direciona o interessado ao Tally. Configurei um fluxo para receber os dados do formulário diretamente por webhook. Preparei os campos para que a central pudesse trabalhar com o mesmo formato usado na entrada pelo Google Sheets.
 - **Activepieces e Airtable.** Estruturei um fluxo central para validar os dados, procurar o e-mail na base de leads e decidir entre atualizar um contato existente ou criar um novo registro. Incluí a notificação da equipe, as boas-vindas ao interessado e o registro desses envios no CRM.
 
-### Como conectei os canais
+### Como reuni os leads das campanhas no mesmo CRM
 
 ```mermaid
 flowchart TD
- A[Meta Ads] --> B[Google Sheets]
- B --> C[Entrada Meta no Activepieces]
- D[Tally] --> E[Webhook no Activepieces]
+ A[Campanhas no Meta Ads] --> N[Formulário nativo do Meta Ads]
+ A --> D[Formulário do Tally]
+ N --> B[Google Sheets]
+ B --> C[Activepieces detecta nova linha]
+ D --> E[Webhook no Activepieces]
  C --> F[Central de leads]
  E --> F
  F --> G{E-mail cadastrado?}
@@ -48,6 +50,6 @@ A demonstração abaixo usa conversas fictícias. Ela permite explorar as decis�
 
 **Real estate lead qualification · Solution design**
 
-I worked on lead intake for Inplanta Imóveis in Belo Horizonte. I set up published Activepieces flows for Meta Ads via Google Sheets, Tally via webhook and a shared Airtable workflow. The WhatsApp assistant is a separate draft. I use simulated conversations to illustrate qualification and handoff decisions.
+All leads in this workflow come from Meta Ads campaigns for Inplanta Imóveis in Belo Horizonte. I configured two intake paths in Activepieces. Native Meta lead forms feed Google Sheets, where each new row triggers the workflow. Other ads direct buyers to a Tally form that sends responses via webhook. Both paths feed the same Airtable CRM. The WhatsApp assistant is still in development.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
