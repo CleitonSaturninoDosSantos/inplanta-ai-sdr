@@ -53,3 +53,10 @@ A demonstração abaixo usa conversas fictícias. Ela permite explorar as decis�
 All leads in this workflow come from Meta Ads campaigns for Inplanta Imóveis in Belo Horizonte. I configured two intake paths in Activepieces. Native Meta lead forms feed Google Sheets, where each new row triggers the workflow. Other ads direct buyers to a Tally form that sends responses via webhook. Both paths feed the same Airtable CRM. The WhatsApp assistant is still in development.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
+
+## Documentação técnica
+
+- [Arquitetura dos fluxos](docs/architecture.md) — entradas Meta Ads e Tally, normalização, Airtable e escopo futuro do WhatsApp.
+- [Plano de validação](docs/validation-plan.md) — cenários de captação, deduplicação, notificações, segurança e handoff humano.
+
+**Maturidade:** captação e centralização descritas como publicadas no Activepieces; WhatsApp ainda em desenvolvimento. Exports privados não são publicados.
