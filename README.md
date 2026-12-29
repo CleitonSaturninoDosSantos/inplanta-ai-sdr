@@ -1,62 +1,55 @@
-# INPLANTA AI SDR
+# INPLANTA Imóveis · Como centralizei os contatos dos anúncios
 
-**Automação comercial imobiliária · Captação ativa e assistente em desenvolvimento**
+[Exemplo em JavaScript](exemplos/central.cjs) · [Simulação do atendimento](https://cleitonsaturninodossantos.github.io/#inplanta) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
-[Cleiton Saturnino dos Santos](https://github.com/CleitonSaturninoDosSantos) · [Simulação interativa](https://cleitonsaturninodossantos.github.io/#inplanta) · [English](#english)
+Na **INPLANTA Imóveis**, em Belo Horizonte, eu precisava fazer os contatos dos anúncios chegarem à equipe comercial com as informações que os compradores já tinham fornecido. Alguns preenchiam o formulário dentro do Meta Ads. Outros seguiam para o Tally.
 
-## Como faço o contato chegar ao corretor com as informações certas?
+Configurei e publiquei os fluxos de captação no **Activepieces** e usei o **Airtable** como base comum. O assistente de qualificação pelo WhatsApp é a etapa que ainda estou desenvolvendo.
 
-Na operação da Inplanta Imóveis em Belo Horizonte, **todos os leads desse fluxo vêm de campanhas no Meta Ads**. Configurei dois caminhos para que os contatos chegassem à mesma base no Airtable. O caminho depende de onde o interessado preenche o formulário.
+## Como fiz os dois caminhos chegarem à mesma base
 
-Dividi o projeto em duas partes. **A captação e a central de leads estão publicadas no Activepieces. O atendimento pelo WhatsApp está em desenvolvimento.**
+1. **Formulário nativo do Meta Ads.** Usei a chegada de uma linha no Google Sheets como gatilho. Organizei a leitura das colunas e separei entradas de teste e registros incompletos para conferência.
+2. **Anúncio com link para o Tally.** Recebi as respostas por webhook. Tratei os dados em JavaScript e converti os campos em um objeto JSON com o formato esperado pela central.
+3. **Central de leads.** Mapeei nome, telefone, e-mail, preferência de localização, quartos e faixa de investimento. Usei a busca por e-mail para decidir se precisava criar ou atualizar um registro no Airtable.
+4. **Comunicação.** Configurei o aviso à equipe comercial, as boas-vindas ao interessado e o registro dos envios de e-mail no CRM. Usei o Gmail nessa etapa.
 
-### O que configurei para a captação
-
-- **Formulário nativo do Meta Ads → Google Sheets.** Quando o interessado preenche o formulário no próprio anúncio, os dados chegam à planilha. Usei a chegada de uma nova linha na planilha como gatilho. Organizei a leitura dos campos e defini uma etapa para separar registros de teste ou incompletos antes do encaminhamento.
-- **Anúncio no Meta Ads → formulário do Tally.** Nesse caminho, o anúncio direciona o interessado ao Tally. Configurei um fluxo para receber os dados do formulário diretamente por webhook. Preparei os campos para que a central pudesse trabalhar com o mesmo formato usado na entrada pelo Google Sheets.
-- **Activepieces e Airtable.** Estruturei um fluxo central para validar os dados, procurar o e-mail na base de leads e decidir entre atualizar um contato existente ou criar um novo registro. Incluí a notificação da equipe, as boas-vindas ao interessado e o registro desses envios no CRM.
-
-### Como reuni os leads das campanhas no mesmo CRM
-
-```mermaid
+~~~mermaid
 flowchart TD
- A[Campanhas no Meta Ads] --> N[Formulário nativo do Meta Ads]
- A --> D[Formulário do Tally]
- N --> B[Google Sheets]
- B --> C[Activepieces detecta nova linha]
- D --> E[Webhook no Activepieces]
- C --> F[Central de leads]
+ A[Meta Ads] --> B[Formulário nativo]
+ A --> C[Tally]
+ B --> D[Nova linha no Google Sheets]
+ C --> E[Webhook]
+ D --> F[Central no Activepieces]
  E --> F
- F --> G{E-mail cadastrado?}
- G -->|Sim| H[Atualizar no Airtable]
- G -->|Não| I[Criar no Airtable]
- I --> J[Aviso comercial e boas-vindas]
- J --> K[Registrar os envios]
-```
+ F --> G{Já encontrei o e-mail?}
+ G -->|Sim| H[Atualizo no Airtable]
+ G -->|Não| I[Crio no Airtable]
+ H --> J[Confiro o registro e as notificações]
+ I --> J
+~~~
 
-Com esse desenho, consigo analisar separadamente a entrada do formulário, a gravação no CRM e o envio de e-mails. Se um corretor disser que não recebeu o aviso, por exemplo, eu começaria conferindo se o contato foi gravado e se há registro da notificação.
+## Como verifico se funcionou
 
-### O que ainda estou desenvolvendo no AI SDR
+Nos testes de captação, acompanhei o cadastro na base e as notificações. Se a equipe me disser que um aviso não chegou, primeiro procuro o contato no Airtable. Depois confiro a execução no Activepieces e o retorno do envio de e-mail. Encontrar o cadastro resolve só a primeira parte da investigação.
 
-Para a WhatsApp Cloud API, desenhei uma abordagem diferente. Uma pessoa pode iniciar a conversa sem informar o e-mail. Por isso, no rascunho do Activepieces, incluí a busca por telefone, o tratamento de mensagens repetidas e regras para escolher a próxima pergunta.
+Para explicar a regra sem expor a operação, preparei um [exemplo local](exemplos/central.cjs). Na raiz do repositório, uso Node.js 20 ou superior.
 
-Se o comprador já informou que procura dois quartos, quero aproveitar essa resposta e perguntar pelo bairro. Se pedir um corretor, quero interromper as perguntas automáticas e transferir o contexto disponível.
+~~~sh
+node exemplos/central.cjs
+~~~
 
-A demonstração abaixo usa conversas fictícias. Ela permite explorar as decisões de atendimento sem enviar mensagens. Mantive os dados dos interessados e as configurações privadas fora deste repositório.
+No exemplo, o mesmo e-mail aparece na planilha e no formulário, com diferenças de espaços e maiúsculas. A preferência muda de dois para três quartos. Termino com **um contato, duas origens e a preferência atualizada**. Encaminho uma entrada sem e-mail para revisão. Na operação, ainda preciso conferir casos de e-mail compartilhado ou digitado com erro.
 
-[Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#inplanta) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
+## O que estou desenhando para o WhatsApp
+
+No rascunho do AI SDR, usei a WhatsApp Cloud API como canal previsto. Planejei a busca por telefone e a conferência do identificador da mensagem para evitar repetições. Se a pessoa já disse “dois quartos”, prefiro perguntar o bairro. Se ela pedir um corretor, quero interromper as perguntas e transferir o contexto.
+
+Na [simulação do atendimento](https://cleitonsaturninodossantos.github.io/#inplanta), uso conversas fictícias. Mantive os dados dos compradores, os links privados de webhook e os fluxos de produção fora do GitHub. O exemplo em JavaScript roda em memória e não envia e-mails nem mensagens.
+
+Também documentei o [protótipo do catálogo de imóveis](site-imobiliario/README.md), que tem uma finalidade diferente da automação dos anúncios.
+
+[Arquitetura dos fluxos](docs/architecture.md) · [Plano de validação](docs/validation-plan.md) · [Código da simulação](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
 
 ## English
 
-**Real estate lead qualification · Solution design**
-
-All leads in this workflow come from Meta Ads campaigns for Inplanta Imóveis in Belo Horizonte. I configured two intake paths in Activepieces. Native Meta lead forms feed Google Sheets, where each new row triggers the workflow. Other ads direct buyers to a Tally form that sends responses via webhook. Both paths feed the same Airtable CRM. The WhatsApp assistant is still in development.
-
-[Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
-
-## Documentação técnica
-
-- [Arquitetura dos fluxos](docs/architecture.md) — entradas Meta Ads e Tally, normalização, Airtable e escopo futuro do WhatsApp.
-- [Plano de validação](docs/validation-plan.md) — cenários de captação, deduplicação, notificações, segurança e handoff humano.
-
-**Maturidade:** captação e centralização descritas como publicadas no Activepieces; WhatsApp ainda em desenvolvimento. Exports privados não são publicados.
+I configured two intake paths for INPLANTA Imóveis in Belo Horizonte. I used Activepieces to bring Meta lead forms via Google Sheets and Tally submissions via webhook into the same Airtable base. I also configured email notifications. I am still designing the WhatsApp qualification assistant. My [interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) uses fictional messages.
