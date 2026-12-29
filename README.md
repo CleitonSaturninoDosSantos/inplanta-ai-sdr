@@ -1,4 +1,7 @@
-# INPLANTA Imóveis · Como centralizei os contatos dos anúncios
+[![INPLANTA AI SDR · Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/#inplanta)
+
+# Como centralizei os contatos da INPLANTA Imóveis
+
 
 [Exemplo em JavaScript](exemplos/central.cjs) · [Simulação do atendimento](https://cleitonsaturninodossantos.github.io/#inplanta) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
@@ -51,3 +54,7 @@ Na [simulação do atendimento](https://cleitonsaturninodossantos.github.io/#inp
 ## English
 
 I configured two intake paths for INPLANTA Imóveis in Belo Horizonte. I used Activepieces to bring Meta lead forms via Google Sheets and Tally submissions via webhook into the same Airtable base. I also configured email notifications. I am still designing the WhatsApp qualification assistant. My [interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#inplanta) uses fictional messages.
+
+---
+
+[← CRM de Carreira](https://github.com/CleitonSaturninoDosSantos/career-crm-automation) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [CRM Kadmus SaaS →](https://github.com/CleitonSaturninoDosSantos/kadmus-crm-saas)
