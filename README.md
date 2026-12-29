@@ -46,8 +46,6 @@ No rascunho do AI SDR, usei a WhatsApp Cloud API como canal previsto. Planejei a
 
 Na [simulação do atendimento](https://cleitonsaturninodossantos.github.io/#inplanta), uso conversas fictícias. Mantive os dados dos compradores, os links privados de webhook e os fluxos de produção fora do GitHub. O exemplo em JavaScript roda em memória e não envia e-mails nem mensagens.
 
-Também documentei o [protótipo do catálogo de imóveis](site-imobiliario/README.md), que tem uma finalidade diferente da automação dos anúncios.
-
 [Arquitetura dos fluxos](docs/architecture.md) · [Plano de validação](docs/validation-plan.md) · [Código da simulação](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
 
 ## English
