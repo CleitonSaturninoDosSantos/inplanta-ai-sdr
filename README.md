@@ -43,6 +43,18 @@ node exemplos/central.cjs
 
 No exemplo, o mesmo e-mail aparece na planilha e no formulário, com diferenças de espaços e maiúsculas. A preferência muda de dois para três quartos. Termino com **um contato, duas origens e a preferência atualizada**. Encaminho uma entrada sem e-mail para revisão. Na operação, ainda preciso conferir casos de e-mail compartilhado ou digitado com erro.
 
+### Conferência local de 31/12/2026
+
+Comparei a inclusão de uma ficha por entrada com a atualização por e-mail normalizado. Usei o mesmo lote fictício nas duas contagens, em uma única execução.
+
+| Entradas acumuladas | Fichas se eu apenas inserisse | Fichas no exemplo | Origens na ficha | Quartos |
+| --- | ---: | ---: | --- | ---: |
+| Planilha | 1 | 1 | Planilha | 2 |
+| Planilha + formulário | 2 | 1 | Planilha e formulário | 3 |
+| Reenvio do formulário | 3 | 1 | Planilha e formulário | 3 |
+
+O teste também confere se uma entrada inválida preserva a ficha. Essa comparação descreve o comportamento do exemplo local. Para medir o resultado na operação, seria preciso conferir cadastros e históricos autorizados em períodos equivalentes.
+
 ## O que estou desenhando para o WhatsApp
 
 No rascunho do AI SDR, usei a WhatsApp Cloud API como canal previsto. Planejei a busca por telefone e a conferência do identificador da mensagem para evitar repetições. Se a pessoa já disse “dois quartos”, prefiro perguntar o bairro. Se ela pedir um corretor, quero interromper as perguntas e transferir o contexto.

@@ -39,10 +39,16 @@ const formulario = {campos: [{nome:"email", valor:id}, {nome:"quartos", valor:3}
 
 assert.equal(registrar(base, "planilha", linha), "criar");
 assert.equal(base.get(id).quartos, 2);
+assert.equal(base.size, 1);
+assert.deepEqual([...base.get(id).origens], ["planilha"]);
 assert.equal(registrar(base, "formulario", formulario), "atualizar");
 assert.equal(base.get(id).quartos, 3);
+assert.equal(base.size, 1);
+assert.deepEqual(base.get(id).origens, new Set(["planilha", "formulario"]));
 assert.equal(registrar(base, "formulario", formulario), "atualizar");
-assert.equal(base.get(id).origens.size, 2);
+assert.deepEqual(base.get(id).origens, new Set(["planilha", "formulario"]));
+assert.equal(base.size, 1);
+assert.equal(base.get(id).quartos, 3);
 assert.equal(registrar(base, "planilha", {Quartos:2}), "revisar");
 for (const incompleto of [null, {}, {campos: [null]}, {campos: "inválido"}]) {
   assert.equal(registrar(base, "formulario", incompleto), "revisar");
@@ -52,5 +58,6 @@ for (const invalido of [null, {Email:[id], Quartos:1}, ...[true, [1], 1.5, 0, "1
 }
 assert.equal(base.get(id).quartos, 3);
 assert.equal(base.size, 1);
+assert.deepEqual(base.get(id).origens, new Set(["planilha", "formulario"]));
 assert.throws(() => registrar(base, "outra", {}), /Origem/);
 console.log("1 contato | 2 origens | preferência atual: 3 quartos | nenhum envio externo");
